@@ -1,0 +1,20 @@
+{
+  "version": "0.1.5",
+  "platform": "windows-x64",
+  "publishedAt": "2026-03-27T02:10:02.155Z",
+  "artifact": {
+    "fileName": "TemChurros-Print-Bridge-0.1.5.exe",
+    "href": "/downloads/TemChurros-Print-Bridge-0.1.5.exe",
+    "sizeBytes": 78112285,
+    "sha256": "6c8406ceebe791aeba09cfe6056ffb6281490e3dc573c50e8163d9776a66ac8e",
+    "contentType": "application/vnd.microsoft.portable-executable"
+  },
+  "envExample": {
+    "fileName": "TemChurros-Print-Bridge.env.example",
+    "href": "/downloads/TemChurros-Print-Bridge.env.example"
+  },
+  "readme": {
+    "fileName": "TemChurros-Print-Bridge-README.md",
+    "href": "/downloads/TemChurros-Print-Bridge-README.md"
+  }
+}

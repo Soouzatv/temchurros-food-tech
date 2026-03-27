@@ -1,0 +1,44 @@
+{
+  "name": "temchurros-print-bridge",
+  "version": "0.1.5",
+  "private": true,
+  "description": "Bridge local Windows para auto print operacional da TemChurros",
+  "author": "TemChurros Food Tech",
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "npm run start",
+    "start": "npm run build && electron .",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "package:win": "npm run build && electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.temchurros.printbridge",
+    "productName": "TemChurros Print Bridge",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "ui/**/*",
+      "package.json"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        "portable"
+      ],
+      "artifactName": "TemChurros-Print-Bridge-${version}.exe"
+    }
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.24",
+    "electron": "^35.3.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.8.2"
+  }
+}
