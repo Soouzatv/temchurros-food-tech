@@ -1,10 +1,38 @@
-export const PUBLIC_SUPABASE_ENV_KEYS = [
-  "NEXT_PUBLIC_SUPABASE_URL",
+const PUBLIC_SUPABASE_URL_ENV_KEYS = ["NEXT_PUBLIC_SUPABASE_URL"] as const;
+const PUBLIC_SUPABASE_PUBLISHABLE_KEY_ENV_KEYS = [
   "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+  "NEXT_PUBLIC_SUPABASE_ANON_KEY",
 ] as const;
 
+export const PUBLIC_SUPABASE_ENV_KEYS = [
+  "NEXT_PUBLIC_SUPABASE_URL",
+  "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ou NEXT_PUBLIC_SUPABASE_ANON_KEY",
+] as const;
+
+function readFirstEnv(keys: readonly string[]) {
+  for (const key of keys) {
+    const value = process.env[key]?.trim();
+
+    if (value) {
+      return value;
+    }
+  }
+
+  return null;
+}
+
 export function getMissingPublicSupabaseEnvKeys() {
-  return PUBLIC_SUPABASE_ENV_KEYS.filter((key) => !process.env[key]);
+  const missing: string[] = [];
+
+  if (!readFirstEnv(PUBLIC_SUPABASE_URL_ENV_KEYS)) {
+    missing.push(PUBLIC_SUPABASE_ENV_KEYS[0]);
+  }
+
+  if (!readFirstEnv(PUBLIC_SUPABASE_PUBLISHABLE_KEY_ENV_KEYS)) {
+    missing.push(PUBLIC_SUPABASE_ENV_KEYS[1]);
+  }
+
+  return missing;
 }
 
 export function hasSupabaseEnv() {
@@ -12,8 +40,8 @@ export function hasSupabaseEnv() {
 }
 
 export function getPublicSupabaseEnv() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  const url = readFirstEnv(PUBLIC_SUPABASE_URL_ENV_KEYS);
+  const publishableKey = readFirstEnv(PUBLIC_SUPABASE_PUBLISHABLE_KEY_ENV_KEYS);
 
   if (!url || !publishableKey) {
     const missingKeys = getMissingPublicSupabaseEnvKeys().join(", ");

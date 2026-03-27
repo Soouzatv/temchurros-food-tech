@@ -58,7 +58,9 @@ Preencha o arquivo `.env.local`:
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+# alternativa compativel com deploy: NEXT_PUBLIC_SUPABASE_ANON_KEY=
 SUPABASE_SECRET_KEY=
+# alternativa compativel com deploy: SUPABASE_SERVICE_ROLE_KEY=
 NEXT_PUBLIC_APP_URL=
 MERCADO_PAGO_ACCESS_TOKEN=
 NEXT_PUBLIC_MERCADO_PAGO_PUBLIC_KEY=
@@ -68,11 +70,13 @@ STORE_SECRETS_ENCRYPTION_KEY=
 PRINT_BRIDGE_SHARED_TOKEN=
 ```
 
-Use apenas a nova estrutura de chaves do Supabase:
+O projeto prioriza esta estrutura de chaves do Supabase:
 
 - `NEXT_PUBLIC_SUPABASE_URL`: URL publica do projeto.
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: chave publica usada no browser e no client SSR.
+  Alias aceito em deploy: `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 - `SUPABASE_SECRET_KEY`: chave server-only usada apenas no servidor para operacoes administrativas.
+  Alias aceito em deploy: `SUPABASE_SERVICE_ROLE_KEY`.
 - `NEXT_PUBLIC_APP_URL`: URL publica da aplicacao para montar o webhook do Mercado Pago.
 - `MERCADO_PAGO_ACCESS_TOKEN`: access token server-side da aplicacao Mercado Pago.
 - `NEXT_PUBLIC_MERCADO_PAGO_PUBLIC_KEY`: reservada para futuras telas com SDK do Mercado Pago. O fluxo Pix atual roda server-side e nao depende dela no checkout.
@@ -81,7 +85,6 @@ Use apenas a nova estrutura de chaves do Supabase:
 - `STORE_SECRETS_ENCRYPTION_KEY`: chave server-only usada para criptografar credenciais de pagamento salvas por loja no painel.
 - `PRINT_BRIDGE_SHARED_TOKEN`: token server-only para autenticar o bridge local de impressao no endpoint de jobs e confirmacao.
 
-Nao use `NEXT_PUBLIC_SUPABASE_ANON_KEY` nem `SUPABASE_SERVICE_ROLE_KEY` neste projeto.
 `SUPABASE_SECRET_KEY` nunca deve ser importada em componentes client nem exposta no bundle do navegador.
 `MERCADO_PAGO_ACCESS_TOKEN`, `MERCADO_PAGO_WEBHOOK_SECRET` e `STORE_SECRETS_ENCRYPTION_KEY` tambem sao server-only.
 `PRINT_BRIDGE_SHARED_TOKEN` tambem e server-only e deve ser compartilhado apenas com o computador da loja que vai rodar a bridge local.
